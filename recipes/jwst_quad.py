@@ -40,7 +40,7 @@ def get_jwst_quad_recipe(self):
         ]]
     
     # 1. PSF + Geometry Stabilization
-    for _ in range(2):
+    for _ in range(3):
         fitting_kwargs_list += [
             ["PSO", {
                 "sigma_scale": 1.0,
@@ -62,7 +62,7 @@ def get_jwst_quad_recipe(self):
             {"source_add_fixed": [[shapelet_index, ["n_max"], [n_max]]]}
         ]]
     
-    for _ in range(2):
+    for _ in range(1):
         fitting_kwargs_list += [
             ["PSO", {
                 "sigma_scale": 1.0,
@@ -86,7 +86,7 @@ def get_jwst_quad_recipe(self):
     for _ in range(2):
         fitting_kwargs_list += [
             ["PSO", {
-                "sigma_scale": 0.3,
+                "sigma_scale": 0.1,
                 "n_particles": n_particles,
                 "n_iterations": n_iterations,
                 "threadCount": self._thread_count,
@@ -96,6 +96,18 @@ def get_jwst_quad_recipe(self):
             fitting_kwargs_list += [
                 ["psf_iteration", kwargs_psf_iter]
             ]
+    fitting_kwargs_list += [
+        ["PSO", {
+            "sigma_scale": 0.01,
+            "n_particles": n_particles,
+            "n_iterations": n_iterations,
+            "threadCount": self._thread_count,
+        }],
+    ]
+    if self._config.settings["fitting"]["psf_iteration"] is True:
+        fitting_kwargs_list += [
+            ["psf_iteration", kwargs_psf_iter]
+        ]
 
     # 4. POSTERIOR SAMPLING
     # if self.do_sampling in config file, sampling
